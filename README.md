@@ -1,15 +1,13 @@
-A basic webpage where a pdff an image and other viewable project files(.txt, .cs , .cpp) can be uploaded and viewed.
+A basic webpage where PDFs, images, and viewable project files (`.txt`, `.cs`, `.cpp`) can be uploaded and viewed.
 
-After uploading the viewing page will display all files in an organized grid with preview in a protected view. No screenshots can be taken, can not be copied, can not be downloaded, no text selection allowed. as soon as any userscript, bypass detected page will appear black/blank/unreadble/Blackout overlay/Content BLocked (suggest idea), disable access - page will redirect to another page immediately
+After uploading, the viewing page displays files in an organized grid with previews in a protected view. The browser UI blocks screenshots, copying, downloads, and text selection. If a userscript or bypass is detected, access is disabled and the page redirects immediately.
 
+## Run locally
 
-a simple, modern, browser-based application that allows users to upload multiple project files and view them through a protected preview interface.
+- `npm run dev` starts the Vite app on port 3000 and the share API on port 3001.
+- `npm run build` creates the production frontend in `dist`.
+- `npm start` serves the production app and share API on port 3000.
 
-The application's primary purpose is to allow users to inspect documents, images, and source-code files while restricting ordinary downloading, copying, printing, text selection, taking screenshot/screen recording and other content-extraction methods.
+Use **Generate Link** on a file card to store the file on the server and create a share URL containing a random, opaque token rather than the filename or file contents. Anyone with the link can view the file. Shared files are stored under `.data/shares` by default and remain there until removed from the server; set `SHARE_STORAGE_DIR` to use another storage location. The server limits shared files to 25 MB.
 
-The application must have exactly three user-facing pages:
-
-- Upload Page
-- Secure Preview Page
-- Error Page[Page restricted]
-
+For links to work for other people, host the production app and API at a publicly reachable origin. A local `localhost` link is only reachable on the machine running the app.

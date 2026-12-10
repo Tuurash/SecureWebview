@@ -1,0 +1,5 @@
+{
+  "name": "SecureWebview",
+  "description": "Protected document, image, and source code viewer with anti-copy, anti-download, anti-screenshot, and anti-bypass redirect safeguards.",
+  "requestFramePermissions": []
+}
